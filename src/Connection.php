@@ -108,8 +108,12 @@ final class Connection {
     try {
       $this->state->resetCache();
       $reply = $this->request('POST', '/oauth/device-authorization', [
-        'form_params' => ['client_id' => self::CLIENT_ID, 'scope' => self::SCOPE,
-          'site_domain' => $host, 'site_name' => mb_substr($siteName, 0, 100)],
+        'form_params' => [
+          'client_id' => self::CLIENT_ID,
+          'scope' => self::SCOPE,
+          'site_domain' => $host,
+          'site_name' => mb_substr($siteName, 0, 100),
+        ],
       ]);
       $body = $reply['body'];
       $verification = rtrim(Settings::get('universally_drupal_app_origin', 'https://app.universally.com'), '/') . '/drupal/authorize';
@@ -160,8 +164,11 @@ final class Connection {
         return 'pending';
       }
       $reply = $this->request('POST', '/oauth/token', [
-        'form_params' => ['client_id' => self::CLIENT_ID, 'device_code' => $record['device_code'],
-          'grant_type' => 'urn:ietf:params:oauth:grant-type:device_code'],
+        'form_params' => [
+          'client_id' => self::CLIENT_ID,
+          'device_code' => $record['device_code'],
+          'grant_type' => 'urn:ietf:params:oauth:grant-type:device_code',
+        ],
       ]);
       $body = $reply['body'];
       $error = $body['error'] ?? NULL;

@@ -33,11 +33,14 @@ function universally_drupal_page_attachments(array &$attachments): void {
   if ($installation === NULL || $installation['domain'] !== strtolower($request->getHost())) {
     return;
   }
-  $attachments['#attached']['html_head'][] = [[
-    '#tag' => 'script',
-    '#attributes' => [
-      'src' => $installation['script_url'],
-      'async' => TRUE,
+  $attachments['#attached']['html_head'][] = [
+    [
+      '#tag' => 'script',
+      '#attributes' => [
+        'src' => $installation['script_url'],
+        'async' => TRUE,
+      ],
     ],
-  ], 'universally_drupal_switcher'];
+    'universally_drupal_switcher',
+  ];
 }
