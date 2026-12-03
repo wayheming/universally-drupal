@@ -10,7 +10,13 @@ Connect a Drupal site to [Universally](https://universally.com/) and let visitor
 
 ## Install the module
 
-Download the source from **Code → Download ZIP** in this repository. Extract it, rename the extracted directory to `universally_drupal`, and place it in `web/modules/contrib/`. If your Drupal installation uses the project root as its document root, use `modules/contrib/`.
+Install the module with Composer:
+
+```sh
+composer require drupal/universally_drupal:^1.0
+```
+
+For a manual installation, download the source from **Code → Download ZIP** in this repository. Extract it, rename the extracted directory to `universally_drupal`, and place it in `web/modules/contrib/`. If your Drupal installation uses the project root as its document root, use `modules/contrib/`.
 
 In Drupal, open **Extend**, select **Universally AI Translation**, and click **Install**.
 
