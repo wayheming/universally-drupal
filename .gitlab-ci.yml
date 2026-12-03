@@ -5,3 +5,7 @@ include:
       - '/includes/include.drupalci.main.yml'
       - '/includes/include.drupalci.variables.yml'
       - '/includes/include.drupalci.workflows.yml'
+
+variables:
+  # Example names in the GPL license and characters in the OAuth code alphabet.
+  _CSPELL_WORDS: 'Gnomovision, Yoyodyne, HJKMNP'
