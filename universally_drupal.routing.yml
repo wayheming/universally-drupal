@@ -1,0 +1,21 @@
+universally_drupal.settings:
+  path: '/admin/config/services/universally'
+  defaults:
+    _form: '\Drupal\universally_drupal\Form\ConnectionForm'
+    _title: 'Universally AI Translation'
+  requirements:
+    _permission: 'administer universally drupal'
+  options:
+    _admin_route: true
+    no_cache: true
+universally_drupal.poll:
+  path: '/admin/config/services/universally/poll'
+  defaults:
+    _controller: '\Drupal\universally_drupal\Controller\ConnectionStatus::poll'
+  requirements:
+    _permission: 'administer universally drupal'
+    _csrf_request_header_token: 'TRUE'
+  methods: [POST]
+  options:
+    _admin_route: true
+    no_cache: true

@@ -1,0 +1,10 @@
+{
+  "name": "drupal/universally_drupal",
+  "description": "Connect Drupal to Universally and translate public pages with a language switcher.",
+  "type": "drupal-module",
+  "license": "GPL-2.0-or-later",
+  "homepage": "https://universally.com",
+  "require": {
+    "drupal/core": "^10.3 || ^11"
+  }
+}

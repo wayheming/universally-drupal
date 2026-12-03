@@ -1,0 +1,9 @@
+services:
+  universally_drupal.connection:
+    class: Drupal\universally_drupal\Connection
+    arguments:
+      - '@http_client'
+      - '@tempstore.private'
+      - '@state'
+      - '@lock'
+      - '@cache_tags.invalidator'

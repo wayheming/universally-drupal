@@ -1,0 +1,6 @@
+name: Universally AI Translation
+type: module
+description: 'Connect a Universally project and translate public pages with a language switcher.'
+package: Multilingual
+core_version_requirement: ^10.3 || ^11
+configure: universally_drupal.settings

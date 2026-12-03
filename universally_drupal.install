@@ -1,0 +1,18 @@
+<?php
+
+/**
+ * @file
+ * Cleans up the Universally connection when the module is uninstalled.
+ */
+
+use Drupal\universally_drupal\Connection;
+
+/**
+ * Implements hook_uninstall().
+ */
+function universally_drupal_uninstall(): void {
+  \Drupal::state()->delete(Connection::INSTALLATION_STATE);
+  \Drupal::state()->delete('universally_drupal.generation');
+  \Drupal::service('keyvalue.expirable')->get('tempstore.private.universally_drupal')->deleteAll();
+  \Drupal::service('cache_tags.invalidator')->invalidateTags([Connection::CACHE_TAG]);
+}

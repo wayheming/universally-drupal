@@ -1,0 +1,43 @@
+<?php
+
+/**
+ * @file
+ * Attaches the connected project's script to public Drupal pages.
+ */
+
+use Drupal\universally_drupal\Connection;
+
+/**
+ * Implements hook_page_attachments().
+ */
+function universally_drupal_page_attachments(array &$attachments): void {
+  if (\Drupal::service('router.admin_context')->isAdminRoute()) {
+    return;
+  }
+  $attachments['#cache']['contexts'][] = 'user.roles:anonymous';
+  $attachments['#cache']['contexts'][] = 'url.site';
+  $attachments['#cache']['tags'][] = Connection::CACHE_TAG;
+  if (\Drupal::currentUser()->isAuthenticated()) {
+    return;
+  }
+
+  $route = \Drupal::routeMatch()->getRouteName() ?? '';
+  if (str_starts_with($route, 'user.') || str_starts_with($route, 'system.')) {
+    return;
+  }
+
+  $request = \Drupal::request();
+  /** @var \Drupal\universally_drupal\Connection $connection */
+  $connection = \Drupal::service('universally_drupal.connection');
+  $installation = $connection->installation();
+  if ($installation === NULL || $installation['domain'] !== strtolower($request->getHost())) {
+    return;
+  }
+  $attachments['#attached']['html_head'][] = [[
+    '#tag' => 'script',
+    '#attributes' => [
+      'src' => $installation['script_url'],
+      'async' => TRUE,
+    ],
+  ], 'universally_drupal_switcher'];
+}

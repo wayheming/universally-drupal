@@ -1,0 +1,7 @@
+connection:
+  js:
+    js/connection.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+    - core/once

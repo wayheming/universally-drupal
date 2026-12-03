@@ -1,0 +1,4 @@
+administer universally drupal:
+  title: 'Manage the Universally connection'
+  description: 'Authorize, replace, or disconnect the project that provides the translation script.'
+  restrict access: true

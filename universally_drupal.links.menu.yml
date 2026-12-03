@@ -1,0 +1,5 @@
+universally_drupal.settings:
+  title: 'Universally AI Translation'
+  description: 'Connect your site to a Universally translation project.'
+  route_name: universally_drupal.settings
+  parent: system.admin_config_services
