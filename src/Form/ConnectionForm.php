@@ -22,7 +22,7 @@ final class ConnectionForm extends FormBase {
    * @param \Drupal\universally_drupal\Connection $connection
    *   OAuth connection and installation state.
    */
-  public function __construct(private readonly Connection $connection) {}
+  public function __construct(protected Connection $connection) {}
 
   /**
    * {@inheritdoc}
