@@ -22,7 +22,7 @@ final class ConnectionForm extends FormBase {
    * @param \Drupal\universally_drupal\Connection $connection
    *   OAuth connection and installation state.
    */
-  public function __construct(private readonly Connection $connection) {}
+  public function __construct(protected Connection $connection) {}
 
   /**
    * {@inheritdoc}
@@ -48,10 +48,13 @@ final class ConnectionForm extends FormBase {
     $installation = $this->connection->installation();
     $pending = $this->connection->pending();
     if ($installation !== NULL) {
-      $form['status'] = ['#markup' => $this->t('<p><strong>Connected</strong> to %project for %domain.</p>', [
-        '%project' => $installation['project_name'],
-        '%domain' => $installation['domain'],
-      ]), '#weight' => -5];
+      $form['status'] = [
+        '#markup' => $this->t('<p><strong>Connected</strong> to %project for %domain.</p>', [
+          '%project' => $installation['project_name'],
+          '%domain' => $installation['domain'],
+        ]),
+        '#weight' => -5,
+      ];
     }
     if ($pending === NULL) {
       $form['actions']['connect'] = [
