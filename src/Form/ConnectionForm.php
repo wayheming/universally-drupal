@@ -48,10 +48,13 @@ final class ConnectionForm extends FormBase {
     $installation = $this->connection->installation();
     $pending = $this->connection->pending();
     if ($installation !== NULL) {
-      $form['status'] = ['#markup' => $this->t('<p><strong>Connected</strong> to %project for %domain.</p>', [
-        '%project' => $installation['project_name'],
-        '%domain' => $installation['domain'],
-      ]), '#weight' => -5];
+      $form['status'] = [
+        '#markup' => $this->t('<p><strong>Connected</strong> to %project for %domain.</p>', [
+          '%project' => $installation['project_name'],
+          '%domain' => $installation['domain'],
+        ]),
+        '#weight' => -5,
+      ];
     }
     if ($pending === NULL) {
       $form['actions']['connect'] = [
